@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# Main builds and deploys share a group so an older slow build cannot
+# finish after a newer one and publish stale content. PRs use their own ref.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,9 +44,6 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
