@@ -29,6 +29,10 @@ jobs:
           node-version: '22'
       - name: Test site generator
         run: node --test tests/*.test.mjs
+      - name: Actual headless Chrome filter smoke test
+        run: |
+          google-chrome --version
+          node tests/browser-smoke.cjs
       - name: Build site
         run: node scripts/build.mjs
       - name: Upload site
